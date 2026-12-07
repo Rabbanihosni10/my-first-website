@@ -1,44 +1,53 @@
-//Its main  duty is to create server 
+// 
+
+// const express=require()
+
+// to create an express server 
+
+
 
 const express=require('express');
+
 const app=express();
 
+// middleware
+app.use(express.json()); // to parse the incoming request body in JSON format
+
+const notes=[]
+
+/** In every notes frontend or user gave ->  title, description */
+/** POST method /notes->api */
 
 
-/**
- * 
- * note={
- *      title: "my first note",
- *      description: "this is my first note" 
- * }
- * 
- * array of objects
- * const notes= [
- *      {
- *      title: "my first note",
- *      description: "this is my first note" 
- *      },
- * {
- *      title: "my first note",
- *      description: "this is my first note" 
- * },{
- *      title: "my first note",
- *      description: "this is my first note" 
- * }
- * ]
- */
-
-
-
-// title, description
-
-// POST ,/notes
-const notes=[];
-app.post('/notes', (req,res)=>{ 
+app.post('/notes',(req,res)=>{
     console.log(req.body);
+    notes.push(req.body);
+    res.status(201).json({
+        message:"Note Created Successfully",
+    });
+
 })
 
-// app.get()
-// app.patch()
 
+/** Get method /notes-> api */
+app.get('/notes',(req,res)=>{
+    res.status(200).json({
+        message:"Notes fetched successfully",
+        notes:notes
+    })
+    console.log(notes);
+})
+
+// delete method /notes/:index-> api
+
+app.delete('/notes/:index',(req,res)=>{
+    const id=req.params.index; /** index value here is (0-infinity) , that means integer */
+    console.log(id);  
+    delete notes[id];
+    res.status(200).json({
+        message:'Note Deleted Successfully',
+        notes:notes
+    })
+    console.log(notes);
+})
 module.exports=app;
