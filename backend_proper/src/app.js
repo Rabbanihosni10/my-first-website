@@ -50,4 +50,54 @@ app.delete('/notes/:index',(req,res)=>{
     })
     console.log(notes);
 })
+
+app.patch('/notes/:index',(req,res)=>{
+    const id=req.params.index;
+    console.log(id);
+    const description=req.body.description;
+    notes[id].description=description;
+    res.status(200).json({
+        message:'Note Updated Successfully',
+        notes:notes
+    })
+    console.log(notes);
+})
+
+
 module.exports=app;
+
+// app.delete('/notes/:index',(req,res)=>{
+//     const id=req.params.inbdex;
+//     console.log(id);
+//     delete notes[id];
+//     res.status(200).json({
+//         message:'Note Deleted Successfully',
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
+
+
+// app.get('/notes',(req,res)=>{
+//     res.status(200).json({
+//         message:"Notes fetched successfully",
+//         notes:notes
+//     })
+// })
+// app.post('/notes',(req,res)=>{
+//     console.log(req.body);
+//     notes.push(req.body);
+//     res.status(201).json({
+//         message:'Note Created Successful',
+        
+//     })  
+// })
+// app.delete('/notes/:index',(req,res)=>{
+//     const id=req.params.index;
+//     console.log(id);
+//     delete notes[id];
+//     res.status(200).json({
+//         message:'Note Deleted Successfully',
+//         notes:notes
+//     })
+// })
