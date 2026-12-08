@@ -6,6 +6,7 @@
 
 
 
+
 const express=require('express');
 
 const app=express();
@@ -25,7 +26,6 @@ app.post('/notes',(req,res)=>{
     res.status(201).json({
         message:"Note Created Successfully",
     });
-
 })
 
 
@@ -101,3 +101,53 @@ module.exports=app;
 //         notes:notes
 //     })
 // })
+
+
+// const express=require('express');
+// const app=express();
+
+// app.use(express.json());
+// const notes=[];
+
+// app.get('/notes',(req,res)=>{
+//     res.status(200).json({
+//         message:'Notes fetched successfully',
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
+
+// app.post('/notes',(req,res)=>{
+//     console.log(req.body);
+//     notes.push(req.body);
+//     res.status(201).json({
+//         message:'Note pushed successfully',
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
+
+// app.patch('/notes/:index',(req,res)=>{
+//     const id=req.params.index;
+//     console.log(id);
+//     const description=req.body.description;
+//     notes[id].description=description;
+//     res.status(200).json({
+//         message: 'Note Updated Successfully',
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
+
+// app.delete('/notes/:index',(req,res)=>{
+//     const id=req.params.index;
+//     console.log(id);
+//     delete notes[id];
+//     res.status(200).json({
+//         message:'Note Deleted Successfully',
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
+
+// module.exports=app;
