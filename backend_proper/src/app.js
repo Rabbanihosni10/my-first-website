@@ -9,7 +9,7 @@
 
 const express=require('express');
 const noteModel=require('./models/note.model');
-
+app.use(express.json());
 
 /**
  * POST /notes => create a new note
@@ -19,6 +19,9 @@ const noteModel=require('./models/note.model');
  */
 
 
+app.post('/notes',(req,res)=>{
+    const data=req.body; /* data = {title, description} */
+})
 
 
 
