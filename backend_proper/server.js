@@ -77,9 +77,11 @@ notes=[
 // its main task is to start an server 
 
 const app=require('./src/app');
+const connectDB=require('./src/db/db');
 
 
 const PORT=3001;
+connectDB(); /** connect to the database */
 
 
 

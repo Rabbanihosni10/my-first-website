@@ -8,6 +8,21 @@
 
 
 const express=require('express');
+const noteModel=require('./models/note.model');
+
+
+/**
+ * POST /notes => create a new note
+ * GET /notes => get all notes
+ * DELETE /notes/:id => delete a note by id
+ * PATCH /notes/:id => update a note by id
+ */
+
+
+
+
+
+
 
 const app=express();
 
@@ -19,49 +34,51 @@ const notes=[]
 /** In every notes frontend or user gave ->  title, description */
 /** POST method /notes->api */
 
-
-app.post('/notes',(req,res)=>{
-    console.log(req.body);
-    notes.push(req.body);
-    res.status(201).json({
-        message:"Note Created Successfully",
-    });
-})
+// note = {title, description}
 
 
-/** Get method /notes-> api */
-app.get('/notes',(req,res)=>{
-    res.status(200).json({
-        message:"Notes fetched successfully",
-        notes:notes
-    })
-    console.log(notes);
-})
+// app.post('/notes',(req,res)=>{
+//     console.log(req.body);
+//     notes.push(req.body);
+//     res.status(201).json({
+//         message:"Note Created Successfully",
+//     });
+// })
 
-// delete method /notes/:index-> api
 
-app.delete('/notes/:index',(req,res)=>{
-    const id=req.params.index; /** index value here is (0-infinity) , that means integer */
-    console.log(id);  
-    delete notes[id];
-    res.status(200).json({
-        message:'Note Deleted Successfully',
-        notes:notes
-    })
-    console.log(notes);
-})
+// /** Get method /notes-> api */
+// app.get('/notes',(req,res)=>{
+//     res.status(200).json({
+//         message:"Notes fetched successfully",
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
 
-app.patch('/notes/:index',(req,res)=>{
-    const id=req.params.index;
-    console.log(id);
-    const description=req.body.description;
-    notes[id].description=description;
-    res.status(200).json({
-        message:'Note Updated Successfully',
-        notes:notes
-    })
-    console.log(notes);
-})
+// // delete method /notes/:index-> api
+
+// app.delete('/notes/:index',(req,res)=>{
+//     const id=req.params.index; /** index value here is (0-infinity) , that means integer */
+//     console.log(id);  
+//     delete notes[id];
+//     res.status(200).json({
+//         message:'Note Deleted Successfully',
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
+
+// app.patch('/notes/:index',(req,res)=>{
+//     const id=req.params.index;
+//     console.log(id);
+//     const description=req.body.description;
+//     notes[id].description=description;
+//     res.status(200).json({
+//         message:'Note Updated Successfully',
+//         notes:notes
+//     })
+//     console.log(notes);
+// })
 
 
 module.exports=app;
