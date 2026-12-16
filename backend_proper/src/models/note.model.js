@@ -27,3 +27,8 @@ module.exports=noteModel;
  * Update => PATCH
  * Delete => DELETE
  */
+
+// const mongoose=require('mongoose');
+// const noteSchema=new mongoose.Schema({
+
+// })

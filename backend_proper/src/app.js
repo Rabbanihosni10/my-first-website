@@ -20,7 +20,12 @@ app.use(express.json());
 
 
 app.post('/notes',(req,res)=>{
-    const data=req.body; /* data = {title, description} */
+    const data=req.body;
+    noteModel.create({
+        title:data.title,
+        description:data.description
+    }).then((note)=>{
+    }) /* data = {title, description} */
 })
 
 
