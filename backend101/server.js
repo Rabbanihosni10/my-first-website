@@ -10,6 +10,7 @@
 
 const app=require('./src/app');
 const connectDB=require('./src/db/db');
+const noteModel=require('./src/models/note.model');
 const PORT=3000;
 
 
