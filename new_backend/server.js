@@ -4,7 +4,7 @@ const connectDB=require('./src/db/db');
 
 connectDB();
 
-const PORT=3000;
+const PORT=4000;
 
 
 app.listen(PORT,async ()=>{
